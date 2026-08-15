@@ -1,0 +1,250 @@
+/* Reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #eef2f7, #dfe9f3);
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+/* Chat Container */
+
+.chat-container {
+    width: 430px;
+    height: 700px;
+    margin: 35px auto;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .18);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+
+.chat-header {
+    background: linear-gradient(135deg, #4a90e2, #2f6fd2);
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+}
+
+.chat-header h2 {
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.chat-header p {
+    margin-top: 8px;
+    font-size: 15px;
+    color: #ffffff;
+}
+
+.chat-header p a {
+    color: #ffd700;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.chat-header p a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* Chat Box */
+
+.chat-box {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px;
+    background: #f5f7fb;
+}
+
+.chat-box::-webkit-scrollbar {
+    width: 7px;
+}
+
+.chat-box::-webkit-scrollbar-thumb {
+    background: #bcbcbc;
+    border-radius: 10px;
+}
+
+.chat-box::-webkit-scrollbar-thumb:hover {
+    background: #8f8f8f;
+}
+
+/* Messages */
+
+.user,
+.assistant {
+    display: flex;
+    margin-bottom: 18px;
+}
+
+.user {
+    justify-content: flex-end;
+}
+
+.assistant {
+    justify-content: flex-start;
+}
+
+.user strong,
+.assistant strong {
+    display: none;
+}
+
+.user p,
+.assistant p {
+    max-width: 78%;
+    padding: 14px 18px;
+    border-radius: 18px;
+    line-height: 1.6;
+    font-size: 15px;
+    word-break: break-word;
+}
+
+.user p {
+    background: linear-gradient(135deg, #4a90e2, #3578e5);
+    color: white;
+    border-bottom-right-radius: 5px;
+}
+
+.assistant p {
+    background: #ffffff;
+    color: #333;
+    border: 1px solid #d9d9d9;
+    border-bottom-left-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.06);
+}
+
+/* Markdown Styling */
+
+.assistant p h1,
+.assistant p h2,
+.assistant p h3,
+.assistant p h4 {
+    color: #2f6fd2;
+    margin-bottom: 10px;
+}
+
+.assistant p ul,
+.assistant p ol {
+    padding-left: 20px;
+    margin: 10px 0;
+}
+
+.assistant p li {
+    margin-bottom: 6px;
+}
+
+.assistant p strong {
+    display: inline;
+    font-weight: bold;
+}
+
+.assistant p code {
+    background: #eef3ff;
+    color: #2f6fd2;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+}
+
+.assistant p pre {
+    background: #1f2937;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin-top: 10px;
+}
+
+/* Input Area */
+
+.input-box {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    border-top: 1px solid #ddd;
+    background: white;
+}
+
+.input-box input {
+    flex: 1;
+    padding: 14px 18px;
+    border: 1px solid #cfcfcf;
+    border-radius: 30px;
+    outline: none;
+    font-size: 15px;
+    transition: .3s;
+}
+
+.input-box input:focus {
+    border-color: #4a90e2;
+    box-shadow: 0 0 8px rgba(74,144,226,.25);
+}
+
+.input-box button {
+    background: linear-gradient(135deg, #4a90e2, #3578e5);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 0 28px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.input-box button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(53,120,229,.35);
+}
+
+.input-box button:disabled {
+    background: #bdbdbd;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Typing Text */
+
+.typing {
+    font-style: italic;
+    color: #777;
+    margin-top: 10px;
+}
+
+/* Responsive */
+
+@media (max-width: 500px) {
+
+    .chat-container {
+        width: 95%;
+        height: 95vh;
+        margin: 10px auto;
+    }
+
+    .chat-header h2 {
+        font-size: 24px;
+    }
+
+    .user p,
+    .assistant p {
+        max-width: 90%;
+    }
+
+    .input-box button {
+        padding: 0 20px;
+    }
+
+}
